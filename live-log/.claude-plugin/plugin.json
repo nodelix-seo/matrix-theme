@@ -1,1 +1,1 @@
-{ "name": "live-log", "version": "0.1.0", "description": "Live work log pane: every command and file Claude touches, scrolling like a hacker console", "types": "./types/index.d.ts" }
+{ "name": "live-log", "version": "0.1.1", "description": "Live work log pane: every command and file Claude touches, scrolling like a hacker console", "types": "./types/index.d.ts" }

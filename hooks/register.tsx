@@ -69,6 +69,15 @@ async function apply($: EngineInterface, mode: string): Promise<void> {
   }
 }
 
+async function toggle($: EngineInterface): Promise<string> {
+  const now = String((await $.store.get(MODE_KEY)) ?? 'hacker')
+  const mode = now === 'calm' ? 'hacker' : 'calm'
+  await $.store.set(MODE_KEY, mode)
+  await apply($, mode)
+
+  return mode
+}
+
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const unpainted = problems.find(line => line.startsWith("Desktop won't paint"))
@@ -85,12 +94,23 @@ export const register: Register = on => {
   })
 
   on('command.run', { command: 'matrix' }, async $ => {
-    const now = String((await $.store.get(MODE_KEY)) ?? 'hacker')
-    const mode = now === 'calm' ? 'hacker' : 'calm'
-    await $.store.set(MODE_KEY, mode)
-    await apply($, mode)
+    const mode = await toggle($)
 
     return { text: mode === 'calm' ? '작업 모드: 눈 편한 버전으로 바꿨어요.' : '해커 모드: 시스템 접속 완료.' }
+  })
+
+  on('ui.render', { component: 'ContextMenu' }, async ($, e, next) => {
+    const { Box, Button, Text } = $.ui.resolve(e)
+    const below = await next(e)
+
+    return (
+      <Box flexDirection="column">
+        <Button key="matrix-toggle" onPress={() => toggle($)}>
+          매트릭스 모드 전환 <Text dimColor>해커 모드 / 작업 모드</Text>
+        </Button>
+        {below}
+      </Box>
+    )
   })
 
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {

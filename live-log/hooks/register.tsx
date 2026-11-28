@@ -48,6 +48,20 @@ export const register: Register = on => {
     return { text: '실시간 작업 로그를 열었어요.' }
   })
 
+  on('ui.render', { component: 'ContextMenu' }, async ($, e, next) => {
+    const { Box, Button, Text } = $.ui.resolve(e)
+    const below = await next(e)
+
+    return (
+      <Box flexDirection="column">
+        <Button key="live-log-open" onPress={() => $.ui.open({ id: PANE, title: 'LIVE LOG' })}>
+          실시간 작업 로그 열기 <Text dimColor>오른쪽에 LIVE LOG 창</Text>
+        </Button>
+        {below}
+      </Box>
+    )
+  })
+
   on('tool.call', async ($, e, next) => {
     const entry: LogEntry = {
       id: e.tool_use_id,
