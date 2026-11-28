@@ -63,6 +63,21 @@ export const register: Register = on => {
     )
   })
 
+  // Two small buttons above the prompt: open the log, flip the Matrix mode.
+  on('ui.render', { component: 'AbovePrompt' }, ($, e, next) => {
+    if (e.props.hasSurvey) {
+      return next(e)
+    }
+    const { Box, Button } = $.ui.resolve(e)
+
+    return (
+      <Box flexDirection="row" justifyContent="flex-end" gap={1}>
+        <Button key="btn-log" label="▣ LOG" onPress={() => $.ui.open({ id: PANE, title: 'LIVE LOG' })} />
+        <Button key="btn-matrix" label="◐ MATRIX" onPress={() => $.command.run({ command: 'matrix' })} />
+      </Box>
+    )
+  })
+
   on('tool.call', async ($, e, next) => {
     const entry: LogEntry = {
       id: e.tool_use_id,
