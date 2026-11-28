@@ -37,7 +37,8 @@ function stamp(ms: number): string {
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({ name: 'log', description: 'Open the live work log pane' })
-    void $.ui.open({ id: PANE, title: 'LIVE LOG' })
+    // No window may be attached yet at start; stay quiet if so.
+    $.ui.open({ id: PANE, title: 'LIVE LOG' }).catch(() => undefined)
 
     return next(e)
   })
