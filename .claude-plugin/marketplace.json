@@ -1,5 +1,8 @@
 {
   "name": "nodelix-themes",
   "owner": { "name": "nodelix" },
-  "plugins": [{ "name": "matrix-theme", "source": "./" }]
+  "plugins": [
+    { "name": "matrix-theme", "source": "./" },
+    { "name": "live-log", "source": "./live-log" }
+  ]
 }
