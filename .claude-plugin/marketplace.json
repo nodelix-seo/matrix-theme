@@ -1,0 +1,5 @@
+{
+  "name": "nodelix-themes",
+  "owner": { "name": "nodelix" },
+  "plugins": [{ "name": "matrix-theme", "source": "./" }]
+}
