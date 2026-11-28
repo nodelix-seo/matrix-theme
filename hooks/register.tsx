@@ -61,10 +61,8 @@ const MODE_KEY = 'mode'
 async function apply($: EngineInterface, mode: string): Promise<void> {
   const look = mode === 'calm' ? CALM : HACKER
   try {
-    const set = await $.theme.set(look)
-    if (!set.isDrawn) {
-      $.ui.status(set.reason)
-    }
+    // A terminal draws no theme; stay quiet there instead of showing a status line.
+    await $.theme.set(look)
   } catch (error) {
     $.ui.log(String(error))
     await $.theme.set({ colors: theme, backdrop: { color: '#000000' } })
