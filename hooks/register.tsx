@@ -70,7 +70,7 @@ async function apply($: EngineInterface, mode: string): Promise<void> {
 }
 
 async function toggle($: EngineInterface): Promise<string> {
-  const now = String((await $.store.get(MODE_KEY)) ?? 'hacker')
+  const now = String((await $.store.get(MODE_KEY)) ?? 'calm')
   const mode = now === 'calm' ? 'hacker' : 'calm'
   await $.store.set(MODE_KEY, mode)
   await apply($, mode)
@@ -88,7 +88,9 @@ export const register: Register = on => {
       name: 'matrix',
       description: 'Switch the Matrix look: hacker (HUD frame) or calm (easy on the eyes)',
     })
-    await apply($, String((await $.store.get(MODE_KEY)) ?? 'hacker'))
+    // Every session starts in the calm, easy-on-the-eyes mode.
+    await $.store.set(MODE_KEY, 'calm')
+    await apply($, 'calm')
 
     return next(e)
   })
