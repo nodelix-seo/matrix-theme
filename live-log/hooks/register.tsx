@@ -95,15 +95,17 @@ export const register: Register = on => {
     )
   })
 
-  // A small button above the prompt that opens the log.
-  on('ui.render', { component: 'AbovePrompt' }, ($, e, next) => {
-    if (e.props.hasSurvey) {
+  // A bare LOG button in the footer under the prompt, beside the mode labels.
+  on('ui.render', { component: 'SessionMode' }, async ($, e, next) => {
+    if (e.surface !== 'desktop') {
       return next(e)
     }
     const { Box, Button } = $.ui.resolve(e)
+    const modes = await next(e)
 
     return (
-      <Box flexDirection="row" justifyContent="flex-end" gap={1}>
+      <Box flexDirection="row" alignItems="center" gap={1}>
+        {modes}
         <Button key="btn-log" label="▣ LOG" onPress={() => $.ui.open({ id: PANE, title: 'LIVE LOG' })} />
       </Box>
     )
